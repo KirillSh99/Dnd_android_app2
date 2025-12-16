@@ -53,42 +53,15 @@ public class MainActivity extends AppCompatActivity  {
 
         });
 
-        Button back = findViewById(R.id.show);
-        back.setOnClickListener(new View.OnClickListener() {
+        Button showButton = findViewById(R.id.show);
+        showButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
-                API_Client.getTest(new Callback() {
-                    @Override
-                    public void onFailure(Call call, IOException e) {
-                        runOnUiThread(() -> {
-//                            Toast.makeText(MainActivity.this, "Нет связи с сервером", Toast.LENGTH_SHORT).show();
-                        });
-                    }
-
-                    @Override
-                    public void onResponse(Call call, Response response) throws IOException {
-
-                        Log.d("MainActivity", "Ответ получен, успешный: " + response.isSuccessful());
-                        runOnUiThread(() -> {
-                            if (response.isSuccessful()) {
-                                try {
-                                    String responseBody = response.body().string();
-                                    EditText nameEditText = findViewById(R.id.name);
-                                    nameEditText.setText(responseBody);
-                                    Log.d("EEE", responseBody);
-                                    Toast.makeText(MainActivity.this, "Ответ: " + responseBody, Toast.LENGTH_SHORT).show();
-                                }
-                                catch (IOException e){}
-                            } else {
-                                Log.w("MainActivity", "Сервер ответил ошибкой: " + response.code() + " - " + response.message());
-                                Toast.makeText(MainActivity.this, "1 " + response.message(), Toast.LENGTH_SHORT).show();
-                            }
-                        });
-                    }
-                });
+                Intent intent = new Intent(MainActivity.this, ShowActivity.class);
+                startActivity(intent);
             }
         });
+
 
 
         Button add = findViewById(R.id.out);
@@ -176,7 +149,7 @@ public class MainActivity extends AppCompatActivity  {
 
 
     private String Alert(){
-        String fileContent = File_read.readTextFile(this, "types/barbarian");
+        String fileContent = File_read.readTextFile(this, "types/Варвар");
         return fileContent;
     }
 

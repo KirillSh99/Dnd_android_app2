@@ -56,7 +56,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 
 public class API_Client {
-    private static final String BASE_URL = "https://serverforctf-production.up.railway.app"; // Замените на ваш IP или домен
+    private static final String BASE_URL = "https://serverforctf-production.up.railway.app";
     private static OkHttpClient client;
 
     static {
