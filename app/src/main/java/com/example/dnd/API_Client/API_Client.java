@@ -205,4 +205,25 @@ public class API_Client {
                 .build();
         client.newCall(request).enqueue(callback);
     }
+
+    // --- Методы для Mobs_Ability (/MA) ---
+
+    // Получить способности конкретного моба по его ID
+    public static void getMobsAbilitiesByMobId(Long mobId, Callback callback) {
+        Request request = new Request.Builder()
+                .url(BASE_URL + "/MA/mobs/" + mobId)
+                .get()
+                .build();
+        client.newCall(request).enqueue(callback);
+    }
+
+    // Создать связь Моб-Способность (привязать способность к мобу)
+    public static void createMobsAbility(String jsonBody, Callback callback) {
+        RequestBody body = RequestBody.create(jsonBody, MediaType.get("application/json; charset=utf-8"));
+        Request request = new Request.Builder()
+                .url(BASE_URL + "/MA")
+                .post(body)
+                .build();
+        client.newCall(request).enqueue(callback);
+    }
 }

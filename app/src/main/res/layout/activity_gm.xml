@@ -72,6 +72,39 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <EditText
+                android:id="@+id/ability_mob_see2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:background="@drawable/border"
+                android:text="Ничего"
+                android:textColor="@color/purple"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/ability_mob_lable" />
+
+            <TextView
+                android:id="@+id/ability_mob_lable"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+
+                android:text="Имя:"
+                android:textColor="@color/purple"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/Ability_mob_see" />
+
+            <Button
+                android:id="@+id/button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="289dp"
+                android:backgroundTint="@color/back_elem"
+                android:text="Создать "
+                android:textColor="@color/purple"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/ability_mob_see2" />
+
             <Spinner
                 android:id="@+id/mobs_spin"
                 android:layout_width="match_parent"
@@ -84,12 +117,12 @@
                 android:id="@+id/Hp_mob_see"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/border"
-                android:layout_marginTop="20dp"
                 android:layout_marginLeft="10dp"
-                android:textSize="15dp"
-                android:textColor="@color/purple"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/border"
                 android:text="0"
+                android:textColor="@color/purple"
+                android:textSize="15dp"
                 app:layout_constraintStart_toEndOf="@+id/Hp_mob_lable"
                 app:layout_constraintTop_toBottomOf="@+id/mobs_spin" />
 
@@ -97,22 +130,23 @@
                 android:id="@+id/Hp_mob_lable"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
                 android:text="Нр:"
                 android:textColor="@color/purple"
-                android:layout_marginTop="20dp"
 
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/mobs_spin" />
+
             <EditText
                 android:id="@+id/KD_mob_see"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/border"
-                android:layout_marginTop="20dp"
-                android:textColor="@color/purple"
                 android:layout_marginLeft="10dp"
-                android:textSize="15dp"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/border"
                 android:text="0"
+                android:textColor="@color/purple"
+                android:textSize="15dp"
                 app:layout_constraintStart_toEndOf="@+id/KD_mob_lable"
                 app:layout_constraintTop_toBottomOf="@+id/Hp_mob_see" />
 
@@ -120,9 +154,9 @@
                 android:id="@+id/KD_mob_lable"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
                 android:text="КД:"
                 android:textColor="@color/purple"
-                android:layout_marginTop="20dp"
 
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/Hp_mob_lable" />
@@ -131,9 +165,9 @@
                 android:id="@+id/Ability_mob_lable"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
                 android:text="Способности:"
                 android:textColor="@color/purple"
-                android:layout_marginTop="20dp"
 
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/KD_mob_lable" />
@@ -148,6 +182,24 @@
                 android:textColor="@color/purple"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/Ability_mob_lable" />
+
+            <EditText
+                android:id="@+id/charnick2"
+                android:layout_width="360dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/border"
+                android:gravity="top"
+                android:inputType="textMultiLine"
+                android:minWidth="100dp"
+                android:minHeight="30dp"
+                android:paddingStart="5dp"
+
+                android:textColor="@color/purple"
+                android:textColorHint="@color/light_purple"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/mobs_spin" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

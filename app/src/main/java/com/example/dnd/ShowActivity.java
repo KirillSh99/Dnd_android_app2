@@ -71,60 +71,60 @@ public class ShowActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        // --- КНОПКА ОБНОВЛЕНИЯ (REP) ---
-        Button replace = findViewById(R.id.rep);
-        replace.setOnClickListener(v -> {
-            if (selectedCharacter == null) {
-                Toast.makeText(ShowActivity.this, "Персонаж не выбран", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            // Считываем текущие данные из TextView
-            String currentNameText = AOname.getText().toString();
-            String currentRaceText = AOrace.getText().toString();
-            String currentTypeText = AOtype.getText().toString();
-            String currentArchText = AOArchtype.getText().toString();
-            
-            String cleanName = currentNameText.replace("Имя: ", "").trim();
-            String cleanRace = currentRaceText.replace("Раса: ", "").trim();
-            String cleanType = currentTypeText.replace("Класс: ", "").trim();
-            String cleanArch = currentArchText.replace("Архетип: ", "").trim();
-
-            // Используем старый ник, так как его нет в TextView (или добавьте TextView для него)
-            String cleanNick = selectedCharacter.charnick;
-
-            // Собираем JSON для отправки
-            JSONObject jsonObject = new JSONObject();
-            try {
-                jsonObject.put("name", cleanName);
-                jsonObject.put("race", cleanRace);
-                jsonObject.put("type", cleanType);
-                jsonObject.put("archetype", cleanArch);
-                jsonObject.put("charnick", cleanNick);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-
-            // Отправляем PUT запрос
-            API_Client.updateCharacter(selectedCharacter.id, jsonObject.toString(), new Callback() {
-                @Override
-                public void onFailure(Call call, IOException e) {
-                    runOnUiThread(() -> Toast.makeText(ShowActivity.this, "Ошибка обновления", Toast.LENGTH_SHORT).show());
-                }
-
-                @Override
-                public void onResponse(Call call, Response response) throws IOException {
-                    if (response.isSuccessful()) {
-                        runOnUiThread(() -> {
-                            Toast.makeText(ShowActivity.this, "Данные обновлены в БД!", Toast.LENGTH_SHORT).show();
-                            fillNames(); // Обновляем список, вдруг имя изменилось
-                        });
-                    } else {
-                        runOnUiThread(() -> Toast.makeText(ShowActivity.this, "Ошибка сервера: " + response.code(), Toast.LENGTH_SHORT).show());
-                    }
-                }
-            });
-        });
+//        // --- КНОПКА ОБНОВЛЕНИЯ (REP) ---
+//        Button replace = findViewById(R.id.rep);
+//        replace.setOnClickListener(v -> {
+//            if (selectedCharacter == null) {
+//                Toast.makeText(ShowActivity.this, "Персонаж не выбран", Toast.LENGTH_SHORT).show();
+//                return;
+//            }
+//
+//            // Считываем текущие данные из TextView
+//            String currentNameText = AOname.getText().toString();
+//            String currentRaceText = AOrace.getText().toString();
+//            String currentTypeText = AOtype.getText().toString();
+//            String currentArchText = AOArchtype.getText().toString();
+//
+//            String cleanName = currentNameText.replace("Имя: ", "").trim();
+//            String cleanRace = currentRaceText.replace("Раса: ", "").trim();
+//            String cleanType = currentTypeText.replace("Класс: ", "").trim();
+//            String cleanArch = currentArchText.replace("Архетип: ", "").trim();
+//
+//            // Используем старый ник, так как его нет в TextView (или добавьте TextView для него)
+//            String cleanNick = selectedCharacter.charnick;
+//
+//            // Собираем JSON для отправки
+//            JSONObject jsonObject = new JSONObject();
+//            try {
+//                jsonObject.put("name", cleanName);
+//                jsonObject.put("race", cleanRace);
+//                jsonObject.put("type", cleanType);
+//                jsonObject.put("archetype", cleanArch);
+//                jsonObject.put("charnick", cleanNick);
+//            } catch (Exception e) {
+//                e.printStackTrace();
+//            }
+//
+//            // Отправляем PUT запрос
+//            API_Client.updateCharacter(selectedCharacter.id, jsonObject.toString(), new Callback() {
+//                @Override
+//                public void onFailure(Call call, IOException e) {
+//                    runOnUiThread(() -> Toast.makeText(ShowActivity.this, "Ошибка обновления", Toast.LENGTH_SHORT).show());
+//                }
+//
+//                @Override
+//                public void onResponse(Call call, Response response) throws IOException {
+//                    if (response.isSuccessful()) {
+//                        runOnUiThread(() -> {
+//                            Toast.makeText(ShowActivity.this, "Данные обновлены в БД!", Toast.LENGTH_SHORT).show();
+//                            fillNames(); // Обновляем список, вдруг имя изменилось
+//                        });
+//                    } else {
+//                        runOnUiThread(() -> Toast.makeText(ShowActivity.this, "Ошибка сервера: " + response.code(), Toast.LENGTH_SHORT).show());
+//                    }
+//                }
+//            });
+//        });
 
         // --- КНОПКА УДАЛЕНИЯ (DELETE) ---
         Button delite = findViewById(R.id.delite);
